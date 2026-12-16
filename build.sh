@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 NAME=MenuBarPillCover
-VERSION=${VERSION:-0.1.0}
+VERSION=${VERSION:-0.2.0}
 APP=build/$NAME.app
 rm -rf build && mkdir -p "$APP/Contents/MacOS"
 for arch in arm64 x86_64; do
