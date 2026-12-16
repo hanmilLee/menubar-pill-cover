@@ -31,7 +31,7 @@ Turn on MenuBarPillCover there. If it isn't listed, click +, press Cmd+Shift+G, 
 
 On macOS 27.3 the Accessibility pane only lists assistive apps such as screen readers; regular apps that use the Accessibility API are granted under System & App Protection Override.
 
-To upgrade, run the same command again. Your settings are kept.
+To upgrade, run the same command again. Your settings are kept, but macOS asks for the permission again after every update. The app is ad-hoc signed, so macOS treats each new build as a new app. The installer removes the old permission entry, so you only need to turn the switch on again.
 
 ## Settings
 
@@ -106,7 +106,7 @@ A prefix you add here also gets its own row in the Settings window. `defaults de
 - Tested only on macOS 27.3. The pills are private system UI, so an OS update can rename them or move them out of reach and break this app.
 - On a second display the cover position is computed, not read from the system, because macOS reports one position. I could not test it with a second display.
 - A cover is drawn over the pill even if you have the menu bar set to hide automatically.
-- The app is ad-hoc signed. After an update, macOS may treat it as a new app; if the covers stop appearing, turn its permission switch off and on again.
+- The app is ad-hoc signed, so macOS asks for the permission again after each update. If you replace the app some other way and the covers stop appearing, select MenuBarPillCover in the permission list, remove it with −, and add it again with +. Its switch can look on while macOS ignores it.
 
 ## Build from source
 

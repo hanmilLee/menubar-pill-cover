@@ -23,7 +23,14 @@ else
   exit 1
 fi
 
+# An ad-hoc signed app's permission is tied to its exact build, so macOS ignores the old grant after an
+# update while System Settings still shows it on. Clear it so macOS asks again cleanly.
+UPDATED=
+if [ -d "$APP" ] && [ "$(codesign -d -r- "$APP" 2>&1 | grep designated)" != "$(codesign -d -r- "$TMP/out/$NAME.app" 2>&1 | grep designated)" ]; then
+  UPDATED=1
+fi
 launchctl bootout "gui/$(id -u)/$LABEL" 2>/dev/null || true
+[ -n "$UPDATED" ] && { tccutil reset Accessibility "$LABEL" >/dev/null 2>&1 || true; }
 mkdir -p "$APP_DIR" "$(dirname "$PLIST")"
 rm -rf "$APP"
 mv "$TMP/out/$NAME.app" "$APP"
@@ -33,12 +40,18 @@ launchctl bootstrap "gui/$(id -u)" "$PLIST"
 
 echo "Installed $APP and started it."
 echo
+if [ -n "$UPDATED" ]; then
+  echo "Updated. Your settings are kept, but macOS asks for the permission again after every update:"
+  echo "the app is ad-hoc signed, so macOS treats each new build as a new app."
+  echo
+fi
 # macOS 27.3 renamed the Accessibility permission for regular apps to "System & App Protection Override".
 # The same Privacy_Accessibility link opens the right pane on every version.
 IFS=. read -r MAJOR MINOR _ <<< "$(sw_vers -productVersion).0"
 if [ "$MAJOR" -gt 27 ] || { [ "$MAJOR" -eq 27 ] && [ "$MINOR" -ge 3 ]; }; then PANE="System & App Protection Override"; else PANE="Accessibility"; fi
 echo "One more step: allow $NAME to read the menu bar."
-echo "  System Settings > Privacy & Security > $PANE > turn on $NAME"
+echo "  Click Open System Settings in the prompt, or go to System Settings > Privacy & Security > $PANE,"
+echo "  and turn on $NAME."
 echo "  (If it is not listed, click +, press Cmd+Shift+G, type ~/Applications and choose $NAME.app.)"
 echo "The pills are covered within a second after you turn it on. No restart needed."
 open "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility" || true
