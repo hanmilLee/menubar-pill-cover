@@ -20,9 +20,16 @@ macOS에는 이 알약을 숨기는 설정이 없습니다. 녹음 표시 점을
 curl -fsSL https://raw.githubusercontent.com/hanmilLee/menubar-pill-cover/main/install.sh | bash
 ```
 
-설치 스크립트는 최신 릴리스를 내려받아 `MenuBarPillCover.app`을 `~/Applications`에 넣고, 로그인할 때 자동으로 실행되도록 LaunchAgent를 등록합니다. 내려받기에 실패하면 Command Line Tools가 설치되어 있는 경우에 한해 `swiftc`로 소스를 직접 빌드합니다. 설치가 끝나면 앱을 바로 실행하고 손쉬운 사용 설정 화면을 엽니다.
+설치 스크립트는 최신 릴리스를 내려받아 `MenuBarPillCover.app`을 `~/Applications`에 넣고, 로그인할 때 자동으로 실행되도록 LaunchAgent를 등록합니다. 내려받기에 실패하면 Command Line Tools가 설치되어 있는 경우에 한해 `swiftc`로 소스를 직접 빌드합니다. 설치가 끝나면 앱을 바로 실행하고 시스템 설정의 권한 화면을 엽니다.
 
-이어서 필요한 권한 하나를 허용합니다. 시스템 설정 > 개인정보 보호 및 보안 > 손쉬운 사용에서 MenuBarPillCover를 켜면 1초 안에 알약이 가려집니다. 다시 시작할 필요는 없습니다.
+이어서 필요한 권한 하나를 허용합니다. 권한 화면의 이름은 macOS 버전에 따라 다릅니다.
+
+- macOS 27.3 이상: 시스템 설정 > 개인정보 보호 및 보안 > System & App Protection Override
+- 이전 버전: 시스템 설정 > 개인정보 보호 및 보안 > 손쉬운 사용
+
+그 화면에서 MenuBarPillCover를 켭니다. 목록에 없으면 +를 누르고 Cmd+Shift+G를 눌러 `~/Applications`를 입력한 뒤 `MenuBarPillCover.app`을 고릅니다. 켜면 1초 안에 알약이 가려지고, 다시 시작할 필요는 없습니다.
+
+macOS 27.3의 손쉬운 사용 화면에는 화면 읽기 프로그램 같은 보조 기술 앱만 표시됩니다. 손쉬운 사용 API를 쓰는 일반 앱은 System & App Protection Override 화면에서 허용합니다.
 
 ## 제거
 
@@ -30,13 +37,13 @@ curl -fsSL https://raw.githubusercontent.com/hanmilLee/menubar-pill-cover/main/i
 curl -fsSL https://raw.githubusercontent.com/hanmilLee/menubar-pill-cover/main/uninstall.sh | bash
 ```
 
-앱을 종료하고 앱 본체, LaunchAgent, 설정값, 손쉬운 사용 권한 항목을 모두 지웁니다.
+앱을 종료하고 앱 본체, LaunchAgent, 설정값, 권한 항목을 모두 지웁니다.
 
 ## 동작 방식
 
 앱은 0.5초마다 `com.apple.MenuBarAgent`가 손쉬운 사용 API(`AXExtrasMenuBar`)로 공개하는 메뉴 막대 항목을 읽습니다. 그중 알고 있는 식별자가 있으면 그 알약 위치에 테두리 없는 캡슐 창을 정확히 겹쳐 놓습니다. 이 창은 마우스 입력을 받지 않으므로 클릭은 아래에 있는 알약으로 그대로 전달됩니다. 알약이 사라지면 덮개도 함께 사라집니다.
 
-시스템 설정을 바꾸지 않고, 네트워크 요청을 보내지 않으며, 어떤 데이터도 수집하지 않습니다. 요청하는 권한은 손쉬운 사용 하나뿐이고, 이 권한은 메뉴 막대 항목의 위치를 읽는 데에만 씁니다.
+시스템 설정을 바꾸지 않고, 네트워크 요청을 보내지 않으며, 어떤 데이터도 수집하지 않습니다. 요청하는 권한은 손쉬운 사용 API 접근 권한(macOS 27.3에서는 System & App Protection Override) 하나뿐이고, 이 권한은 메뉴 막대 항목의 위치를 읽는 데에만 씁니다.
 
 디스플레이가 여러 대이고 "디스플레이마다 별도의 Spaces 사용"이 켜져 있으면(macOS 기본값) 디스플레이마다 메뉴 막대가 따로 표시됩니다. macOS는 그중 한 곳의 알약 위치만 알려 주므로, 앱은 모든 디스플레이에서 오른쪽 끝으로부터 같은 거리에 덮개를 놓고, 디스플레이 구성이 바뀌면 위치를 다시 계산합니다.
 
@@ -57,7 +64,7 @@ macOS 27.3, 내장 디스플레이 한 대에서 시험했습니다.
 
 대상마다 식별자 접두사와 스타일을 짝지어 둡니다. `black`은 불투명한 캡슐로 알약을 완전히 덮고, `dim`은 반투명한 검은 캡슐을 얹어 알약이 희미하게 보이도록 합니다.
 
-지금 macOS가 보여 주는 항목을 확인하려면 터미널에서 다음 명령을 실행합니다. 이 명령을 쓰려면 터미널 앱에도 손쉬운 사용 권한이 있어야 합니다.
+지금 macOS가 보여 주는 항목을 확인하려면 터미널에서 다음 명령을 실행합니다. 이 명령을 쓰려면 터미널 앱에도 같은 권한이 있어야 합니다.
 
 ```sh
 ~/Applications/MenuBarPillCover.app/Contents/MacOS/MenuBarPillCover --list
@@ -83,7 +90,7 @@ launchctl kickstart -k gui/$(id -u)/io.github.hanmillee.menubar-pill-cover
 - macOS 27.3에서만 시험했습니다. 알약은 공개되지 않은 시스템 UI이므로, OS가 업데이트되면서 이름이 바뀌거나 접근할 수 없게 되면 이 앱도 동작하지 않을 수 있습니다.
 - 두 번째 디스플레이의 덮개 위치는 시스템에서 읽은 값이 아니라 계산한 값입니다. macOS가 위치를 하나만 알려 주기 때문입니다. 두 번째 디스플레이에서는 시험하지 못했습니다.
 - 메뉴 막대 자동 숨기기를 켜 두어도 덮개는 알약 위치에 그대로 그려집니다.
-- 앱은 ad-hoc 서명만 되어 있습니다. 업데이트한 뒤 macOS가 새 앱으로 인식할 수 있으니, 덮개가 나타나지 않으면 손쉬운 사용 스위치를 껐다가 다시 켜 주세요.
+- 앱은 ad-hoc 서명만 되어 있습니다. 업데이트한 뒤 macOS가 새 앱으로 인식할 수 있으니, 덮개가 나타나지 않으면 권한 스위치를 껐다가 다시 켜 주세요.
 
 ## 자주 묻는 질문
 
@@ -99,8 +106,8 @@ launchctl kickstart -k gui/$(id -u)/io.github.hanmillee.menubar-pill-cover
 ### 지원하는 macOS 버전
 macOS 13 이상에서 실행되지만 시험한 버전은 macOS 27.3뿐이고, 다른 버전에서는 알약 이름이 다를 수 있습니다. 빌드는 유니버설 바이너리입니다. Apple Silicon에서 시험했고, Intel용 바이너리는 Intel Mac이 아닌 Rosetta에서만 확인했습니다.
 
-### 손쉬운 사용 권한이 필요한 이유
-알약의 위치는 손쉬운 사용 API로만 읽을 수 있습니다. 앱은 위치만 읽고, 클릭이나 입력을 하지 않으며 창 내용도 읽지 않습니다.
+### 권한이 필요한 이유
+알약의 위치는 손쉬운 사용 API로만 읽을 수 있고, macOS 27.3에서는 이 권한이 System & App Protection Override 화면에 있습니다(이전 버전은 손쉬운 사용). 앱은 위치만 읽고, 클릭이나 입력을 하지 않으며 창 내용도 읽지 않습니다.
 
 ## 직접 빌드
 

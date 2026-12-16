@@ -45,7 +45,12 @@ launchctl bootstrap "gui/$(id -u)" "$PLIST"
 
 echo "Installed $APP and started it."
 echo
-echo "One more step: allow Accessibility access."
-echo "  System Settings > Privacy & Security > Accessibility > turn on $NAME"
+# macOS 27.3 renamed the Accessibility permission for regular apps to "System & App Protection Override".
+# The same Privacy_Accessibility link opens the right pane on every version.
+IFS=. read -r MAJOR MINOR _ <<< "$(sw_vers -productVersion).0"
+if [ "$MAJOR" -gt 27 ] || { [ "$MAJOR" -eq 27 ] && [ "$MINOR" -ge 3 ]; }; then PANE="System & App Protection Override"; else PANE="Accessibility"; fi
+echo "One more step: allow $NAME to read the menu bar."
+echo "  System Settings > Privacy & Security > $PANE > turn on $NAME"
+echo "  (If it is not listed, click +, press Cmd+Shift+G, type ~/Applications and choose $NAME.app.)"
 echo "The pills are covered within a second after you turn it on. No restart needed."
 open "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility" || true

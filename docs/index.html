@@ -105,7 +105,7 @@
       <code id="install">curl -fsSL https://raw.githubusercontent.com/hanmilLee/menubar-pill-cover/main/install.sh | bash</code>
       <button type="button" data-copy="install" aria-label="Copy install command">Copy</button>
     </div>
-    <p class="note">Paste it into Terminal. Then allow it in System Settings &gt; Privacy &amp; Security &gt; Accessibility.</p>
+    <p class="note">Paste it into Terminal. Then turn it on in System Settings &gt; Privacy &amp; Security &gt; System &amp; App Protection Override on macOS 27.3 and later, or &gt; Accessibility on earlier versions.</p>
 
     <figure class="compare">
       <div><img src="before.png" width="252" height="78" alt="Menu bar showing the blue protection pill and the orange microphone pill"><span>Before</span></div>
@@ -119,7 +119,7 @@
 
     <h2 id="how">How it works</h2>
     <p>Twice a second it reads the menu bar items that macOS exposes through the Accessibility API, finds the pills it knows by identifier, and places a borderless capsule window exactly over each one. The window ignores the mouse, so clicks still reach the pill underneath. When the pill goes away, so does the cover.</p>
-    <p>It changes no system settings, makes no network requests, and collects nothing. Accessibility is the only permission it asks for.</p>
+    <p>It changes no system settings, makes no network requests, and collects nothing. It asks for one permission: access to the Accessibility API, which macOS 27.3 lists under System &amp; App Protection Override.</p>
 
     <h2 id="covers">What it covers</h2>
     <div class="table-scroll">
@@ -140,7 +140,7 @@
       <li>It covers the pill on screen only. The indicator still exists, and macOS still knows the microphone is in use.</li>
       <li>Tested on macOS 27.3 with one display. The pills are private system UI, so an update can break it.</li>
       <li>On extra displays the cover position is computed from the main menu bar, and that path is untested.</li>
-      <li>The app is ad-hoc signed. After an update, toggle its Accessibility switch off and on if covers stop appearing.</li>
+      <li>The app is ad-hoc signed. After an update, toggle its permission switch off and on if covers stop appearing.</li>
     </ul>
 
     <h2 id="faq">FAQ</h2>
@@ -150,15 +150,15 @@
     <p>It solves the same problem with a different method. Instead of changing how the dot is drawn, it covers the pill with a window, which still works on macOS 27.3.</p>
     <h3>Does it work on macOS 26 Tahoe?</h3>
     <p>It runs on macOS 13 and later, but I have only tested it on macOS 27.3. If your version uses the same pill identifiers it should work; <code>--list</code> tells you.</p>
-    <h3>Why Accessibility permission?</h3>
-    <p>Pill positions are only available through the Accessibility API. The app reads positions and nothing else. It never clicks, types, or reads window contents.</p>
+    <h3>Why does it need this permission?</h3>
+    <p>Pill positions are only available through the Accessibility API. On macOS 27.3 that permission sits under System &amp; App Protection Override; earlier versions call it Accessibility. The app reads positions and nothing else. It never clicks, types, or reads window contents.</p>
 
     <h2 id="uninstall">Uninstall</h2>
     <div class="cmd">
       <code id="uninstall-cmd">curl -fsSL https://raw.githubusercontent.com/hanmilLee/menubar-pill-cover/main/uninstall.sh | bash</code>
       <button type="button" data-copy="uninstall-cmd" aria-label="Copy uninstall command">Copy</button>
     </div>
-    <p class="note">Removes the app, its login item, its settings, and its Accessibility entry.</p>
+    <p class="note">Removes the app, its login item, its settings, and its permission entry.</p>
   </main>
 
   <footer>

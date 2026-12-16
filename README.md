@@ -20,9 +20,16 @@ macOS has no setting to hide these pills. Older tricks that dimmed the recording
 curl -fsSL https://raw.githubusercontent.com/hanmilLee/menubar-pill-cover/main/install.sh | bash
 ```
 
-The installer downloads the latest release (or builds from source with `swiftc` if the download fails and the Command Line Tools are installed), puts `MenuBarPillCover.app` in `~/Applications`, and adds a LaunchAgent so it starts at login. It starts the app right away and opens the Accessibility settings.
+The installer downloads the latest release (or builds from source with `swiftc` if the download fails and the Command Line Tools are installed), puts `MenuBarPillCover.app` in `~/Applications`, and adds a LaunchAgent so it starts at login. It starts the app right away and opens the permission pane in System Settings.
 
-Then grant the one permission it needs: System Settings > Privacy & Security > Accessibility, turn on MenuBarPillCover. The covers appear within a second. You don't need to restart anything.
+Then grant the one permission it needs. The pane is named differently depending on your macOS version:
+
+- macOS 27.3 and later: System Settings > Privacy & Security > System & App Protection Override
+- earlier versions: System Settings > Privacy & Security > Accessibility
+
+Turn on MenuBarPillCover there. If it isn't listed, click +, press Cmd+Shift+G, type `~/Applications`, and choose `MenuBarPillCover.app`. The covers appear within a second, and you don't need to restart anything.
+
+On macOS 27.3 the Accessibility pane only lists assistive apps such as screen readers; regular apps that use the Accessibility API are granted under System & App Protection Override.
 
 ## Uninstall
 
@@ -30,13 +37,13 @@ Then grant the one permission it needs: System Settings > Privacy & Security > A
 curl -fsSL https://raw.githubusercontent.com/hanmilLee/menubar-pill-cover/main/uninstall.sh | bash
 ```
 
-This stops the app and removes the app, the LaunchAgent, its settings, and its Accessibility entry.
+This stops the app and removes the app, the LaunchAgent, its settings, and its permission entry.
 
 ## How it works
 
 Every half second the app reads the menu bar items that `com.apple.MenuBarAgent` exposes through the Accessibility API (`AXExtrasMenuBar`), looks for the identifiers it knows, and places a borderless capsule window exactly over each match. The windows ignore the mouse, so clicks go through to the pill underneath. When a pill goes away, its cover goes away too.
 
-It changes no system settings and makes no network requests. It collects nothing. Accessibility is the only permission it asks for, and it uses it only to read menu bar item positions.
+It changes no system settings and makes no network requests. It collects nothing. It asks for one permission, Accessibility API access (System & App Protection Override on macOS 27.3), and uses it only to read menu bar item positions.
 
 With more than one display (and "Displays have separate Spaces" on, the macOS default), each display has its own menu bar. macOS reports the pill position for only one of them, so the app puts a cover at the same distance from the right edge on every display, and re-checks when displays change.
 
@@ -57,7 +64,7 @@ If your Mac shows another pill, `--list` (below) prints its identifier and you c
 
 Each target is an identifier prefix mapped to a style: `black` covers the pill with a solid capsule, `dim` lays a translucent black capsule over it so you can still faintly see it.
 
-To see what macOS is showing right now, run this in a terminal (the terminal app needs Accessibility permission for this command):
+To see what macOS is showing right now, run this in a terminal (the terminal app needs the same permission for this command):
 
 ```sh
 ~/Applications/MenuBarPillCover.app/Contents/MacOS/MenuBarPillCover --list
@@ -83,7 +90,7 @@ launchctl kickstart -k gui/$(id -u)/io.github.hanmillee.menubar-pill-cover
 - Tested only on macOS 27.3. The pills are private system UI, so an OS update can rename them or move them out of reach and break this app.
 - On a second display the cover position is computed, not read from the system, because macOS reports one position. I could not test it with a second display.
 - A cover is drawn over the pill even if you have the menu bar set to hide automatically.
-- The app is ad-hoc signed. After an update, macOS may treat it as a new app; if the covers stop appearing, turn its Accessibility switch off and on again.
+- The app is ad-hoc signed. After an update, macOS may treat it as a new app; if the covers stop appearing, turn its permission switch off and on again.
 
 ## Build from source
 
@@ -107,8 +114,8 @@ Nothing. It has no network code, writes no files, and keeps no logs beyond a sin
 ### Which macOS versions does it support?
 It runs on macOS 13 and later, but it has only been tested on macOS 27.3, and other versions may name their pills differently. The build is universal; I tested it on Apple Silicon and checked the Intel half under Rosetta, not on an Intel Mac.
 
-### Why does it need Accessibility permission?
-The pill positions are only available through the Accessibility API. The app reads positions; it never clicks, types, or reads window contents.
+### Why does it need this permission?
+The pill positions are only available through the Accessibility API, which macOS 27.3 lists under System & App Protection Override (Accessibility on earlier versions). The app reads positions; it never clicks, types, or reads window contents.
 
 ## License
 
