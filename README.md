@@ -1,3 +1,5 @@
+<img src="assets/icon/icon.png" width="128" alt="MenuBarPillCover icon">
+
 # menubar-pill-cover
 
 [한국어](README.ko.md) · [Website](https://hanmillee.github.io/menubar-pill-cover/)
@@ -126,6 +128,9 @@ It solves the same problem. YellowDot's dimming approach stopped working in macO
 
 ### What does it do with my data?
 Nothing. It has no network code and keeps no logs beyond a single line in the system log if Accessibility is not granted yet. The only files it writes are its own preferences and, when you turn on Start at login, its LaunchAgent.
+
+### Can it remove the pill instead of covering it?
+No. macOS has no setting that removes it. The per-app Live Activity switch under System & App Protection Override leaves the pill in place (I checked on macOS 27.3), and the system agent that draws the pill shows its menu bar item again when something hides it. Tools that do get rid of it push it off the menu bar with spacer items, which can also move or hide the items next to it.
 
 ### Which macOS versions does it support?
 It runs on macOS 13 and later, but it has only been tested on macOS 27.3, and other versions may name their pills differently. The build is universal; I tested it on Apple Silicon and checked the Intel half under Rosetta, not on an Intel Mac.
