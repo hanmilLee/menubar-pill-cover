@@ -6,6 +6,7 @@
 <script>try{var l=localStorage.getItem('mpc-lang');if(l==='ko'||(!l&&/^ko\b/i.test(navigator.language||'')))location.replace('ko/'+location.hash)}catch(e){}</script>
 <title>Hide the orange microphone dot in the macOS 27 menu bar · MenuBarPillCover</title>
 <meta name="description" content="Free, open-source YellowDot alternative for macOS 27. Covers the orange microphone pill and the blue System &amp; App Protection Override pill in the menu bar with a click-through black or dimmed capsule. One-line install, no network.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect x=%222%22 y=%229%22 width=%2228%22 height=%2214%22 rx=%227%22 fill=%22%23ff9500%22/%3E%3Crect x=%229%22 y=%229%22 width=%2221%22 height=%2214%22 rx=%227%22/%3E%3C/svg%3E">
 <link rel="canonical" href="https://hanmillee.github.io/menubar-pill-cover/">
 <link rel="alternate" hreflang="en" href="https://hanmillee.github.io/menubar-pill-cover/">
 <link rel="alternate" hreflang="ko" href="https://hanmillee.github.io/menubar-pill-cover/ko/">
@@ -205,7 +206,7 @@
         <li>It covers the pill on screen only. The indicator still exists, and macOS still knows the microphone is in use.</li>
         <li>Tested on macOS 27.3 with one display. The pills are private system UI, so a macOS update can break it.</li>
         <li>On extra displays the cover position is computed from the main menu bar, and that path is untested.</li>
-        <li>The app is ad-hoc signed. After an update, switch its permission off and on again if covers stop appearing.</li>
+        <li>The app is ad-hoc signed, so macOS treats every update as a new app and asks for the permission again. The installer removes the old entry; you only turn the switch back on.</li>
       </ul>
     </div>
   </section>
@@ -229,7 +230,7 @@
           <code id="install-cmd-2">curl -fsSL https://raw.githubusercontent.com/hanmilLee/menubar-pill-cover/main/install.sh | bash</code>
           <button type="button" data-copy="install-cmd-2" aria-label="Copy install command">Copy</button>
         </div>
-        <p class="note">Installs the app to ~/Applications, adds a login item, and opens the permission pane. Covers appear within a second of switching it on. To upgrade, run the same command again; your settings are kept.</p>
+        <p class="note">Installs the app to ~/Applications, adds a login item, and opens the permission pane. Covers appear within a second of switching it on. To upgrade, run the same command again. Your settings are kept, and macOS asks for the permission again, so switch it back on.</p>
       </div>
       <div id="uninstall">
         <h2>Uninstall</h2>
