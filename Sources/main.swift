@@ -73,6 +73,7 @@ final class Cover: NSObject, NSApplicationDelegate {
     tick()
     // launchd (login, KeepAlive) starts us quietly; opening the app by hand shows Settings.
     if ProcessInfo.processInfo.environment["XPC_SERVICE_NAME"] != label { showSettings() }
+    DistributedNotificationCenter.default().addObserver(forName: showSettingsNote, object: nil, queue: .main) { _ in self.showSettings() }
   }
 
   // Opening the app again while it runs (Finder, Spotlight, `open -a`) lands here.
@@ -280,6 +281,15 @@ if CommandLine.arguments.contains("--list") {
 
 if CommandLine.arguments.contains("--write-launch-agent") {  // used by install.sh
   do { try writeLaunchAgent(); exit(0) } catch { print(error); exit(1) }
+}
+
+// One copy only. LaunchServices does not always route a reopen to the copy launchd started,
+// so a second copy asks the running one to show Settings and exits (exit 0, so launchd leaves it be).
+let showSettingsNote = Notification.Name("\(label).showSettings")
+if let other = NSRunningApplication.runningApplications(withBundleIdentifier: label).first(where: { $0 != .current }) {
+  if #available(macOS 14, *) { NSApplication.shared.yieldActivation(to: other) }
+  DistributedNotificationCenter.default().postNotificationName(showSettingsNote, object: nil, userInfo: nil, deliverImmediately: true)
+  exit(0)
 }
 
 let app = NSApplication.shared

@@ -1,3 +1,5 @@
+<img src="assets/icon/icon.png" width="128" alt="MenuBarPillCover 아이콘">
+
 # menubar-pill-cover
 
 [English](README.md) · [웹사이트](https://hanmillee.github.io/menubar-pill-cover/ko/)
@@ -118,6 +120,9 @@ defaults write io.github.hanmillee.menubar-pill-cover dimOpacity -float 0.6   # 
 
 ### 데이터 처리
 사용자 데이터를 다루지 않습니다. 네트워크 코드가 없고, 손쉬운 사용 권한이 아직 없을 때 시스템 로그에 한 줄을 남기는 것 말고는 기록도 남기지 않습니다. 앱이 쓰는 파일은 자체 설정값과, 로그인할 때 시작을 켰을 때의 LaunchAgent 파일뿐입니다.
+
+### 알약을 가리지 않고 아예 없앨 수 있는지 여부
+없앨 수 없습니다. macOS에는 이 알약을 없애는 설정이 없습니다. 시스템 및 앱 보호 기능 오버라이드 화면에서 앱마다 있는 실시간 현황 스위치를 꺼도 알약은 그대로 남습니다(macOS 27.3에서 확인했습니다). 알약을 그리는 시스템 에이전트는 자기 메뉴 막대 항목이 숨겨지면 다시 표시하도록 만들어져 있습니다. 알약을 없애는 도구는 빈 항목을 끼워 넣어 알약을 메뉴 막대 밖으로 밀어내는 방식을 쓰는데, 이때 옆에 있는 항목도 함께 움직이거나 사라질 수 있습니다.
 
 ### 지원하는 macOS 버전
 macOS 13 이상에서 실행되지만 시험한 버전은 macOS 27.3뿐이고, 다른 버전에서는 알약 이름이 다를 수 있습니다. 빌드는 유니버설 바이너리입니다. Apple Silicon에서 시험했고, Intel용 바이너리는 Intel Mac이 아닌 Rosetta에서만 확인했습니다.
