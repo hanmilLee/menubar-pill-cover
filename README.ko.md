@@ -4,7 +4,7 @@
 
 macOS 27 메뉴 막대에 뜨는 주황색 마이크 알약과 그 밖의 시스템 표시 알약을 가려 주는 앱입니다.
 
-MenuBarPillCover는 macOS에서 끌 수 없는 알약 위에 검은색(또는 반투명) 캡슐을 덮어 주는 작은 메뉴 막대 도우미입니다. 대상은 앱이 녹음하는 동안 나타나는 주황색 마이크 알약과 파란색 "System & App Protection Override" 알약입니다.
+MenuBarPillCover는 macOS에서 끌 수 없는 알약 위에 검은색(또는 반투명) 캡슐을 덮어 주는 작은 메뉴 막대 도우미입니다. 대상은 앱이 녹음하는 동안 나타나는 주황색 마이크 알약과 파란색 "시스템 및 앱 보호 기능 오버라이드" 알약입니다.
 
 | 적용 전 | 검은색(기본) | 반투명 |
 | --- | --- | --- |
@@ -24,12 +24,29 @@ curl -fsSL https://raw.githubusercontent.com/hanmilLee/menubar-pill-cover/main/i
 
 이어서 필요한 권한 하나를 허용합니다. 권한 화면의 이름은 macOS 버전에 따라 다릅니다.
 
-- macOS 27.3 이상: 시스템 설정 > 개인정보 보호 및 보안 > System & App Protection Override
+- macOS 27.3 이상: 시스템 설정 > 개인정보 보호 및 보안 > 시스템 및 앱 보호 기능 오버라이드(영문 macOS에서는 System & App Protection Override)
 - 이전 버전: 시스템 설정 > 개인정보 보호 및 보안 > 손쉬운 사용
 
 그 화면에서 MenuBarPillCover를 켭니다. 목록에 없으면 +를 누르고 Cmd+Shift+G를 눌러 `~/Applications`를 입력한 뒤 `MenuBarPillCover.app`을 고릅니다. 켜면 1초 안에 알약이 가려지고, 다시 시작할 필요는 없습니다.
 
-macOS 27.3의 손쉬운 사용 화면에는 화면 읽기 프로그램 같은 보조 기술 앱만 표시됩니다. 손쉬운 사용 API를 쓰는 일반 앱은 System & App Protection Override 화면에서 허용합니다.
+macOS 27.3의 손쉬운 사용 화면에는 화면 읽기 프로그램 같은 보조 기술 앱만 표시됩니다. 손쉬운 사용 API를 쓰는 일반 앱은 시스템 및 앱 보호 기능 오버라이드 화면에서 허용합니다.
+
+업그레이드할 때도 같은 명령을 다시 실행하면 됩니다. 설정값은 그대로 유지됩니다.
+
+## 설정
+
+앱이 실행 중일 때 MenuBarPillCover를 한 번 더 열면 설정 창이 나타납니다. `~/Applications`에서 더블클릭하거나, Spotlight로 찾거나, 터미널에서 `open -a MenuBarPillCover`를 실행하면 됩니다. 앱이 메뉴 막대에 따로 아이콘을 추가하지는 않습니다.
+
+![설정 창](images/settings.ko.png)
+
+- 알약마다 끔, 반투명, 검은색 중 하나를 고릅니다. 반투명은 알약 위에 반투명한 캡슐을 얹어 알약이 희미하게 보이게 합니다. 마이크 알약과 파란색 시스템 및 앱 보호 기능 오버라이드 알약은 항상 목록에 있고, 그 밖의 Live Activity 알약은 macOS에 표시되는 동안 목록에 나타납니다.
+- 반투명 진하기는 반투명 캡슐이 얼마나 어두운지를 정합니다.
+- 로그인할 때 시작을 켜거나 끄면 `~/Library/LaunchAgents`의 LaunchAgent가 추가되거나 삭제됩니다.
+- 권한 줄에는 앱이 메뉴 막대를 읽을 수 있는지가 표시됩니다. 시스템 설정 열기를 누르면 macOS 버전에 맞는 권한 화면이 열립니다.
+- 기본값으로 재설정을 누르면 두 알약이 모두 검은색으로, 반투명 진하기가 60%로 돌아갑니다.
+- 종료를 누르면 앱을 다시 열거나 다시 로그인할 때까지 앱이 멈춥니다.
+
+바꾼 설정은 1초 안에 적용되고, 앱을 다시 시작할 필요는 없습니다.
 
 ## 제거
 
@@ -43,7 +60,7 @@ curl -fsSL https://raw.githubusercontent.com/hanmilLee/menubar-pill-cover/main/u
 
 앱은 0.5초마다 `com.apple.MenuBarAgent`가 손쉬운 사용 API(`AXExtrasMenuBar`)로 공개하는 메뉴 막대 항목을 읽습니다. 그중 알고 있는 식별자가 있으면 그 알약 위치에 테두리 없는 캡슐 창을 정확히 겹쳐 놓습니다. 이 창은 마우스 입력을 받지 않으므로 클릭은 아래에 있는 알약으로 그대로 전달됩니다. 알약이 사라지면 덮개도 함께 사라집니다.
 
-시스템 설정을 바꾸지 않고, 네트워크 요청을 보내지 않으며, 어떤 데이터도 수집하지 않습니다. 요청하는 권한은 손쉬운 사용 API 접근 권한(macOS 27.3에서는 System & App Protection Override) 하나뿐이고, 이 권한은 메뉴 막대 항목의 위치를 읽는 데에만 씁니다.
+시스템 설정을 바꾸지 않고, 네트워크 요청을 보내지 않으며, 어떤 데이터도 수집하지 않습니다. 요청하는 권한은 손쉬운 사용 API 접근 권한(macOS 27.3에서는 시스템 및 앱 보호 기능 오버라이드) 하나뿐이고, 이 권한은 메뉴 막대 항목의 위치를 읽는 데에만 씁니다.
 
 디스플레이가 여러 대이고 "디스플레이마다 별도의 Spaces 사용"이 켜져 있으면(macOS 기본값) 디스플레이마다 메뉴 막대가 따로 표시됩니다. macOS는 그중 한 곳의 알약 위치만 알려 주므로, 앱은 모든 디스플레이에서 오른쪽 끝으로부터 같은 거리에 덮개를 놓고, 디스플레이 구성이 바뀌면 위치를 다시 계산합니다.
 
@@ -54,15 +71,15 @@ macOS 27.3, 내장 디스플레이 한 대에서 시험했습니다.
 | 표시 | 식별자 접두사 | 기본 스타일 | 확인 여부 |
 | --- | --- | --- | --- |
 | 마이크 사용 중(주황색 알약, "AV Controls") | `av-module-pill` | black | 확인함 |
-| System & App Protection Override(파란색 알약) | `live-activity-pill-com.apple.accessibility.AXVisualSupportAgent` | black | 확인함 |
+| 시스템 및 앱 보호 기능 오버라이드(파란색 알약) | `live-activity-pill-com.apple.accessibility.AXVisualSupportAgent` | black | 확인함 |
 | 카메라 사용 중 | `av-module-pill`과 같을 것으로 추정 | black | 확인하지 못함(카메라 표시를 띄울 수 없었음) |
 | 화면 기록(시계 오른쪽의 보라색 점) | 없음 | 가릴 수 없음 | 확인함: 손쉬운 사용 항목이 아니라 윈도 서버의 상태 표시 창이어서, 언제 나타나는지 앱이 알 수 없음 |
 
-다른 알약이 보인다면 아래의 `--list`로 식별자를 확인해 추가하면 됩니다.
+다른 알약이 보이면 그 알약이 화면에 있는 동안 설정 창에 함께 나타납니다. 식별자는 아래의 `--list`로 확인할 수 있습니다.
 
-## 대상과 스타일 바꾸기
+## 고급: 터미널에서 설정하기
 
-대상마다 식별자 접두사와 스타일을 짝지어 둡니다. `black`은 불투명한 캡슐로 알약을 완전히 덮고, `dim`은 반투명한 검은 캡슐을 얹어 알약이 희미하게 보이도록 합니다.
+설정 창은 설정값을 `defaults`에 저장하므로, 터미널에서 같은 키를 바꿔도 되고 그 결과는 설정 창에도 반영됩니다. 대상마다 식별자 접두사와 스타일을 짝지어 둡니다. `black`은 불투명한 캡슐로 알약을 완전히 덮고, `dim`은 반투명한 검은 캡슐을 얹어 알약이 희미하게 보이도록 합니다.
 
 지금 macOS가 보여 주는 항목을 확인하려면 터미널에서 다음 명령을 실행합니다. 이 명령을 쓰려면 터미널 앱에도 같은 권한이 있어야 합니다.
 
@@ -72,17 +89,16 @@ macOS 27.3, 내장 디스플레이 한 대에서 시험했습니다.
 
 메뉴 막대 항목마다 식별자, 설명, 하위 역할, 적용되는 스타일을 한 줄씩 출력합니다. 스타일이 `-`이면 가리지 않는 항목입니다.
 
-대상을 바꾸려면 목록 전체를 다시 쓴 뒤 앱을 재시작합니다.
+대상을 바꾸려면 목록 전체를 다시 씁니다. 실행 중인 앱이 1초 안에 바뀐 값을 읽습니다.
 
 ```sh
 defaults write io.github.hanmillee.menubar-pill-cover targets -dict \
   av-module-pill black \
   live-activity-pill-com.apple.accessibility.AXVisualSupportAgent dim
 defaults write io.github.hanmillee.menubar-pill-cover dimOpacity -float 0.6   # 선택 사항, 0에서 1 사이
-launchctl kickstart -k gui/$(id -u)/io.github.hanmillee.menubar-pill-cover
 ```
 
-`defaults delete io.github.hanmillee.menubar-pill-cover targets`를 실행하면 기본 목록으로 돌아갑니다. 기본 목록은 `Sources/main.swift` 맨 위에도 적혀 있습니다.
+여기서 추가한 접두사도 설정 창에 한 줄로 나타납니다. `defaults delete io.github.hanmillee.menubar-pill-cover targets`를 실행하면 기본값으로 재설정을 누른 것처럼 기본 목록으로 돌아갑니다. 기본 목록은 `Sources/main.swift` 맨 위에도 적혀 있습니다.
 
 ## 한계
 
@@ -101,13 +117,13 @@ launchctl kickstart -k gui/$(id -u)/io.github.hanmillee.menubar-pill-cover
 같은 문제를 해결합니다. YellowDot이 쓰던 어둡게 만드는 방식은 macOS 26.1부터 동작하지 않습니다. 이 앱은 창으로 알약을 덮는 다른 방식을 쓰고, macOS 27.3에서 동작합니다.
 
 ### 데이터 처리
-사용자 데이터를 다루지 않습니다. 네트워크 코드가 없고 파일을 쓰지 않습니다. 손쉬운 사용 권한이 아직 없을 때 시스템 로그에 한 줄을 남기는 것 말고는 기록도 남기지 않습니다.
+사용자 데이터를 다루지 않습니다. 네트워크 코드가 없고, 손쉬운 사용 권한이 아직 없을 때 시스템 로그에 한 줄을 남기는 것 말고는 기록도 남기지 않습니다. 앱이 쓰는 파일은 자체 설정값과, 로그인할 때 시작을 켰을 때의 LaunchAgent 파일뿐입니다.
 
 ### 지원하는 macOS 버전
 macOS 13 이상에서 실행되지만 시험한 버전은 macOS 27.3뿐이고, 다른 버전에서는 알약 이름이 다를 수 있습니다. 빌드는 유니버설 바이너리입니다. Apple Silicon에서 시험했고, Intel용 바이너리는 Intel Mac이 아닌 Rosetta에서만 확인했습니다.
 
 ### 권한이 필요한 이유
-알약의 위치는 손쉬운 사용 API로만 읽을 수 있고, macOS 27.3에서는 이 권한이 System & App Protection Override 화면에 있습니다(이전 버전은 손쉬운 사용). 앱은 위치만 읽고, 클릭이나 입력을 하지 않으며 창 내용도 읽지 않습니다.
+알약의 위치는 손쉬운 사용 API로만 읽을 수 있고, macOS 27.3에서는 이 권한이 시스템 및 앱 보호 기능 오버라이드 화면에 있습니다(이전 버전은 손쉬운 사용). 앱은 위치만 읽고, 클릭이나 입력을 하지 않으며 창 내용도 읽지 않습니다.
 
 ## 직접 빌드
 

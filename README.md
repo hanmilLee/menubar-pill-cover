@@ -31,6 +31,23 @@ Turn on MenuBarPillCover there. If it isn't listed, click +, press Cmd+Shift+G, 
 
 On macOS 27.3 the Accessibility pane only lists assistive apps such as screen readers; regular apps that use the Accessibility API are granted under System & App Protection Override.
 
+To upgrade, run the same command again. Your settings are kept.
+
+## Settings
+
+Open MenuBarPillCover again while it runs (double-click it in `~/Applications`, find it with Spotlight, or run `open -a MenuBarPillCover`) and the Settings window appears. The app adds no menu bar icon of its own.
+
+![Settings window](images/settings.png)
+
+- Each pill can be Off, Dim, or Black. Dim lays a translucent capsule over the pill so you can still faintly see it. The microphone pill and the blue System & App Protection Override pill are always listed. Any other Live Activity pill is listed while macOS shows it.
+- Dim strength sets how dark the Dim capsule is.
+- Start at login adds or removes the LaunchAgent in `~/Library/LaunchAgents`.
+- The permission line says whether the app can read the menu bar. Open System Settings goes to the right pane for your macOS version.
+- Reset to Defaults sets both pills back to Black and dim strength to 60%.
+- Quit stops the app until you open it again or log in again.
+
+Changes apply within a second, and nothing needs a restart.
+
 ## Uninstall
 
 ```sh
@@ -58,11 +75,11 @@ Tested on macOS 27.3 on one built-in display.
 | Camera in use | probably the same `av-module-pill` | black | No, I could not trigger the camera indicator |
 | Screen recording (purple dot right of the clock) | none | cannot be covered | Yes: it is a window server status window, not an accessibility item, so the app cannot tell when it is showing |
 
-If your Mac shows another pill, `--list` (below) prints its identifier and you can add it.
+If your Mac shows another pill, it appears in the Settings window while it is on screen. `--list` (below) prints its identifier.
 
-## Changing targets and style
+## Advanced: settings from Terminal
 
-Each target is an identifier prefix mapped to a style: `black` covers the pill with a solid capsule, `dim` lays a translucent black capsule over it so you can still faintly see it.
+The window stores its settings with `defaults`, so you can change the same keys from Terminal, and the window shows the result. Each target is an identifier prefix mapped to a style: `black` covers the pill with a solid capsule, `dim` lays a translucent black capsule over it.
 
 To see what macOS is showing right now, run this in a terminal (the terminal app needs the same permission for this command):
 
@@ -72,17 +89,16 @@ To see what macOS is showing right now, run this in a terminal (the terminal app
 
 It prints one line per menu bar item: identifier, description, subrole, and the style that applies (`-` means not covered).
 
-To change the targets, write the whole list, then restart the app:
+To change the targets, write the whole list. The running app picks it up within a second:
 
 ```sh
 defaults write io.github.hanmillee.menubar-pill-cover targets -dict \
   av-module-pill black \
   live-activity-pill-com.apple.accessibility.AXVisualSupportAgent dim
 defaults write io.github.hanmillee.menubar-pill-cover dimOpacity -float 0.6   # optional, 0 to 1
-launchctl kickstart -k gui/$(id -u)/io.github.hanmillee.menubar-pill-cover
 ```
 
-`defaults delete io.github.hanmillee.menubar-pill-cover targets` goes back to the built-in list. The defaults also live at the top of `Sources/main.swift`.
+A prefix you add here also gets its own row in the Settings window. `defaults delete io.github.hanmillee.menubar-pill-cover targets` goes back to the built-in list, like Reset to Defaults. The defaults also live at the top of `Sources/main.swift`.
 
 ## Limits
 
@@ -109,7 +125,7 @@ No. The indicator keeps working and macOS still tracks which app uses the microp
 It solves the same problem. YellowDot's dimming approach stopped working in macOS 26.1; this app uses a different method (covering the pill with a window) that works on macOS 27.3.
 
 ### What does it do with my data?
-Nothing. It has no network code, writes no files, and keeps no logs beyond a single line in the system log if Accessibility is not granted yet.
+Nothing. It has no network code and keeps no logs beyond a single line in the system log if Accessibility is not granted yet. The only files it writes are its own preferences and, when you turn on Start at login, its LaunchAgent.
 
 ### Which macOS versions does it support?
 It runs on macOS 13 and later, but it has only been tested on macOS 27.3, and other versions may name their pills differently. The build is universal; I tested it on Apple Silicon and checked the Intel half under Rosetta, not on an Intel Mac.
