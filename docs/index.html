@@ -40,7 +40,7 @@
   "inLanguage": "en",
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "macOS 13 or later (tested on macOS 27.3)",
-  "softwareVersion": "0.1.0",
+  "softwareVersion": "0.2.0",
   "license": "https://opensource.org/licenses/MIT",
   "url": "https://hanmillee.github.io/menubar-pill-cover/",
   "downloadUrl": "https://github.com/hanmilLee/menubar-pill-cover/releases/latest",
@@ -108,7 +108,7 @@
         <span class="clock" aria-hidden="true">9:41</span>
       </div>
       <div class="wrap controls">
-        <figcaption class="caption" id="stage-cap">Drawn to scale, magnified. The menu bar at the top of this page has the same two pills, and it follows the style you pick.</figcaption>
+        <figcaption class="caption" id="stage-cap">Drawn to scale, magnified. The menu bar at the top of this page has the same two pills, and it follows the style you pick. The app's Settings window offers the same three choices for each pill.</figcaption>
         <pre class="readout" id="readout" aria-label="Pill positions measured on this page"></pre>
       </div>
     </figure>
@@ -168,6 +168,17 @@
     </div>
   </section>
 
+  <section id="settings" class="wrap">
+    <div class="proof">
+      <div>
+        <h2>Settings</h2>
+        <p class="muted">Open MenuBarPillCover again while it runs and the Settings window appears. Double-click it in ~/Applications, find it with Spotlight, or run <code>open -a MenuBarPillCover</code>. The app adds no menu bar icon of its own.</p>
+        <p class="muted">Each pill can be Off, Dim or Black, and a slider sets how dark Dim is. Other Live Activity pills get their own row while macOS shows them. Changes apply within a second, with no restart.</p>
+      </div>
+      <figure class="shot"><img src="settings.png" width="974" height="622" loading="lazy" alt="Settings window with Off, Dim and Black for the microphone pill and the blue pill, a dim strength slider at 60%, Start at login, and the permission status"></figure>
+    </div>
+  </section>
+
   <section id="covers" class="wrap">
     <h2>What it covers</h2>
     <div class="table-scroll">
@@ -177,12 +188,12 @@
         <tr><td><span class="dot" style="background:var(--light)"></span>Microphone in use (orange pill)</td><td><code>av-module-pill</code></td><td>Black</td><td class="yes">Yes</td></tr>
         <tr><td><span class="dot" style="background:var(--blue)"></span>System &amp; App Protection Override (blue pill)</td><td><code>live-activity-pill-com.apple.accessibility.AXVisualSupportAgent</code></td><td>Black</td><td class="yes">Yes</td></tr>
         <tr><td>Camera in use</td><td>probably <code>av-module-pill</code></td><td>Black</td><td>No, I couldn't trigger it</td></tr>
-        <tr><td>Other Live Activity pills</td><td><code>live-activity-pill-…</code></td><td>Add it yourself</td><td>Find it with <code>--list</code></td></tr>
+        <tr><td>Other Live Activity pills</td><td><code>live-activity-pill-…</code></td><td>Off until you pick a style</td><td>Listed in Settings while it shows</td></tr>
         <tr class="cannot"><td>Screen recording (purple dot right of the clock)</td><td>none</td><td>Can't be covered</td><td>Yes. It's a window server status window, so the app can't tell when it shows.</td></tr>
       </tbody>
     </table>
     </div>
-    <p class="note">Run <code>~/Applications/MenuBarPillCover.app/Contents/MacOS/MenuBarPillCover --list</code> to see what your menu bar shows. The <a href="https://github.com/hanmilLee/menubar-pill-cover#changing-targets-and-style">README</a> has the commands for adding targets and switching styles.</p>
+    <p class="note">Run <code>~/Applications/MenuBarPillCover.app/Contents/MacOS/MenuBarPillCover --list</code> to print the identifier of every menu bar item. The <a href="https://github.com/hanmilLee/menubar-pill-cover#advanced-settings-from-terminal">README</a> shows how to change the same settings from Terminal.</p>
   </section>
 
   <section id="limits" class="wrap">
@@ -218,7 +229,7 @@
           <code id="install-cmd-2">curl -fsSL https://raw.githubusercontent.com/hanmilLee/menubar-pill-cover/main/install.sh | bash</code>
           <button type="button" data-copy="install-cmd-2" aria-label="Copy install command">Copy</button>
         </div>
-        <p class="note">Installs the app to ~/Applications, adds a login item, and opens the permission pane. Covers appear within a second of switching it on.</p>
+        <p class="note">Installs the app to ~/Applications, adds a login item, and opens the permission pane. Covers appear within a second of switching it on. To upgrade, run the same command again; your settings are kept.</p>
       </div>
       <div id="uninstall">
         <h2>Uninstall</h2>

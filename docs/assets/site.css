@@ -229,3 +229,7 @@ footer { margin-top: 80px; padding-top: 22px; border-top: 1px solid #2c2f33; fon
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Real Settings window screenshot */
+.shot { margin: 0; }
+.shot img { display: block; width: 100%; max-width: 487px; height: auto; margin-left: auto; filter: drop-shadow(0 12px 28px rgba(0, 0, 0, .22)); }
