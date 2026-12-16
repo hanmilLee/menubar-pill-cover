@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hide the orange microphone dot in the macOS 27 menu bar · MenuBarPillCover</title>
+<meta name="description" content="Free, open-source YellowDot alternative for macOS 27. Covers the orange microphone pill and the blue System &amp; App Protection Override pill in the menu bar. One-line install, Accessibility permission only, no network.">
+<link rel="canonical" href="https://hanmillee.github.io/menubar-pill-cover/">
+<meta name="theme-color" content="#f5f2ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17150f" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hide the orange microphone dot in the macOS 27 menu bar">
+<meta property="og:description" content="A tiny open-source helper that covers the microphone pill and the System &amp; App Protection Override pill. A YellowDot alternative that works on macOS 27.3.">
+<meta property="og:url" content="https://hanmillee.github.io/menubar-pill-cover/">
+<meta property="og:image" content="https://hanmillee.github.io/menubar-pill-cover/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Menu bar pills before and after MenuBarPillCover">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hide the orange microphone dot in the macOS 27 menu bar">
+<meta name="twitter:description" content="Covers the microphone pill and the System &amp; App Protection Override pill. Open source, Accessibility permission only.">
+<meta name="twitter:image" content="https://hanmillee.github.io/menubar-pill-cover/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "MenuBarPillCover",
+  "description": "Covers the orange microphone pill and the System & App Protection Override pill in the macOS menu bar with a click-through capsule.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "macOS 13 or later (tested on macOS 27.3)",
+  "softwareVersion": "0.1.0",
+  "license": "https://opensource.org/licenses/MIT",
+  "url": "https://hanmillee.github.io/menubar-pill-cover/",
+  "downloadUrl": "https://github.com/hanmilLee/menubar-pill-cover/releases/latest",
+  "image": "https://hanmillee.github.io/menubar-pill-cover/og.png",
+  "author": { "@type": "Person", "name": "hanmil lee", "url": "https://github.com/hanmilLee" },
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<style>
+  :root {
+    --bg: #f5f2ec; --fg: #1c1a16; --muted: #5d574c; --line: #ddd6c9; --card: #fffdf9;
+    --accent: #b85309; --code-bg: #1c1a16; --code-fg: #f5f2ec;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #17150f; --fg: #eeeae2; --muted: #a8a092; --line: #343027; --card: #201d16; --accent: #f08a2c; --code-bg: #0e0d09; }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font: 17px/1.6 "Nanum Gothic", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  }
+  a { color: var(--accent); text-underline-offset: 2px; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 22px; }
+  header { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; font-weight: 700; font-size: 15px; }
+  header a { color: var(--fg); text-decoration: none; }
+  header nav a { margin-left: 18px; color: var(--muted); }
+  header nav a:hover { color: var(--fg); }
+  h1 { font-size: clamp(30px, 5.6vw, 46px); line-height: 1.15; font-weight: 800; letter-spacing: -0.02em; margin: 40px 0 16px; }
+  .lede { font-size: 19px; color: var(--muted); margin: 0 0 30px; max-width: 34em; }
+  h2 { font-size: 22px; font-weight: 800; margin: 56px 0 12px; letter-spacing: -0.01em; }
+  h3 { font-size: 17px; font-weight: 700; margin: 26px 0 4px; }
+  p { margin: 0 0 14px; }
+  .cmd { display: flex; align-items: stretch; background: var(--code-bg); color: var(--code-fg); border-radius: 10px; overflow: hidden; }
+  .cmd code { flex: 1; padding: 15px 16px; font: 14px/1.5 ui-monospace, "SF Mono", Menlo, monospace; overflow-x: auto; white-space: nowrap; }
+  .cmd button { border: 0; background: transparent; color: var(--code-fg); font: 700 13px "Nanum Gothic", -apple-system, sans-serif; padding: 0 16px; cursor: pointer; border-left: 1px solid #3a362d; }
+  .cmd button:hover { color: #f08a2c; }
+  .note { font-size: 15px; color: var(--muted); margin-top: 10px; }
+  figure.compare { margin: 40px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  figure.compare div { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 12px 12px; text-align: center; }
+  figure.compare img { width: 100%; max-width: 252px; height: auto; display: block; margin: 0 auto 10px; border-radius: 6px; }
+  figure.compare span { font-size: 14px; color: var(--muted); }
+  figcaption { grid-column: 1 / -1; font-size: 14px; color: var(--muted); }
+  @media (max-width: 560px) { figure.compare { grid-template-columns: 1fr; } }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; margin: 8px 0 0; }
+  th, td { text-align: left; vertical-align: top; padding: 10px 8px; border-bottom: 1px solid var(--line); }
+  th { font-weight: 700; color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; }
+  td code, p code, li code { font: 13px ui-monospace, "SF Mono", Menlo, monospace; word-break: break-all; }
+  .table-scroll { overflow-x: auto; }
+  ul { padding-left: 20px; margin: 0 0 14px; }
+  li { margin-bottom: 6px; }
+  footer { margin: 72px 0 40px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a href="./">MenuBarPillCover</a>
+    <nav aria-label="Project links">
+      <a href="https://github.com/hanmilLee/menubar-pill-cover">Source</a>
+      <a href="https://github.com/hanmilLee/menubar-pill-cover/releases/latest">Download</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Hide the orange microphone dot in the macOS&nbsp;27 menu&nbsp;bar</h1>
+    <p class="lede">MenuBarPillCover draws a black or dimmed capsule over the menu bar pills macOS won't let you turn off: the microphone pill that shows while any app records, and the blue "System &amp; App Protection Override" pill. Free and open source.</p>
+
+    <div class="cmd">
+      <code id="install">curl -fsSL https://raw.githubusercontent.com/hanmilLee/menubar-pill-cover/main/install.sh | bash</code>
+      <button type="button" data-copy="install" aria-label="Copy install command">Copy</button>
+    </div>
+    <p class="note">Paste it into Terminal. Then allow it in System Settings &gt; Privacy &amp; Security &gt; Accessibility.</p>
+
+    <figure class="compare">
+      <div><img src="before.png" width="252" height="78" alt="Menu bar showing the blue protection pill and the orange microphone pill"><span>Before</span></div>
+      <div><img src="after.png" width="252" height="78" alt="The same pills covered by solid black capsules"><span>Black (default)</span></div>
+      <div><img src="dim.png" width="252" height="78" alt="The same pills dimmed by translucent capsules"><span>Dim</span></div>
+      <figcaption>Cropped from a real macOS 27.3 menu bar.</figcaption>
+    </figure>
+
+    <h2 id="why">Why it exists</h2>
+    <p>macOS has no setting for these pills. The old trick of dimming the recording dot stopped working in macOS 26.1, and hiding menu bar items per app pushes the neighbouring icons around. This app leaves the system alone and puts a window on top of each pill, so everything else stays where it was.</p>
+
+    <h2 id="how">How it works</h2>
+    <p>Twice a second it reads the menu bar items that macOS exposes through the Accessibility API, finds the pills it knows by identifier, and places a borderless capsule window exactly over each one. The window ignores the mouse, so clicks still reach the pill underneath. When the pill goes away, so does the cover.</p>
+    <p>It changes no system settings, makes no network requests, and collects nothing. Accessibility is the only permission it asks for.</p>
+
+    <h2 id="covers">What it covers</h2>
+    <div class="table-scroll">
+    <table>
+      <thead><tr><th scope="col">Indicator</th><th scope="col">Default</th><th scope="col">Tested on 27.3</th></tr></thead>
+      <tbody>
+        <tr><td>Microphone in use (orange pill)</td><td>Black</td><td>Yes</td></tr>
+        <tr><td>System &amp; App Protection Override (blue pill)</td><td>Black</td><td>Yes</td></tr>
+        <tr><td>Camera in use</td><td>Black, if it uses the same pill</td><td>No, could not trigger it</td></tr>
+        <tr><td>Screen recording (purple dot right of the clock)</td><td>Can't be covered</td><td>Yes. It is a window server status window, so the app can't tell when it shows</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="note">Other pills can be added by identifier. Run the app with <code>--list</code> to see what your menu bar shows; the <a href="https://github.com/hanmilLee/menubar-pill-cover#changing-targets-and-style">README</a> has the commands.</p>
+
+    <h2 id="limits">Limits</h2>
+    <ul>
+      <li>It covers the pill on screen only. The indicator still exists, and macOS still knows the microphone is in use.</li>
+      <li>Tested on macOS 27.3 with one display. The pills are private system UI, so an update can break it.</li>
+      <li>On extra displays the cover position is computed from the main menu bar, and that path is untested.</li>
+      <li>The app is ad-hoc signed. After an update, toggle its Accessibility switch off and on if covers stop appearing.</li>
+    </ul>
+
+    <h2 id="faq">FAQ</h2>
+    <h3>Does it turn off the microphone indicator?</h3>
+    <p>No. The indicator keeps working and macOS still tracks which app uses the microphone. You just don't see the pill.</p>
+    <h3>Is it a YellowDot alternative?</h3>
+    <p>It solves the same problem with a different method. Instead of changing how the dot is drawn, it covers the pill with a window, which still works on macOS 27.3.</p>
+    <h3>Does it work on macOS 26 Tahoe?</h3>
+    <p>It runs on macOS 13 and later, but I have only tested it on macOS 27.3. If your version uses the same pill identifiers it should work; <code>--list</code> tells you.</p>
+    <h3>Why Accessibility permission?</h3>
+    <p>Pill positions are only available through the Accessibility API. The app reads positions and nothing else. It never clicks, types, or reads window contents.</p>
+
+    <h2 id="uninstall">Uninstall</h2>
+    <div class="cmd">
+      <code id="uninstall-cmd">curl -fsSL https://raw.githubusercontent.com/hanmilLee/menubar-pill-cover/main/uninstall.sh | bash</code>
+      <button type="button" data-copy="uninstall-cmd" aria-label="Copy uninstall command">Copy</button>
+    </div>
+    <p class="note">Removes the app, its login item, its settings, and its Accessibility entry.</p>
+  </main>
+
+  <footer>
+    MIT licensed. Source, issues and releases on <a href="https://github.com/hanmilLee/menubar-pill-cover">GitHub</a>. Not affiliated with Apple.
+  </footer>
+</div>
+<script>
+  document.querySelectorAll('[data-copy]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent).then(function () {
+        b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1500);
+      });
+    });
+  });
+</script>
+</body>
+</html>

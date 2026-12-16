@@ -1,6 +1,6 @@
 # menubar-pill-cover
 
-[한국어](README.ko.md)
+[한국어](README.ko.md) · [Website](https://hanmillee.github.io/menubar-pill-cover/)
 
 Hide the orange microphone pill and other system indicator pills in the macOS 27 menu bar.
 

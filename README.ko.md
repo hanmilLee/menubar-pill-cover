@@ -1,6 +1,6 @@
 # menubar-pill-cover
 
-[English](README.md)
+[English](README.md) · [웹사이트](https://hanmillee.github.io/menubar-pill-cover/)
 
 macOS 27 메뉴 막대에 뜨는 주황색 마이크 알약과 그 밖의 시스템 표시 알약을 가려 주는 앱입니다.
 
